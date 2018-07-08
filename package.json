@@ -14,25 +14,29 @@
   "license": "MIT",
   "version": "0.1.0",
   "scripts": {
-    "build": "webpack"
+    "build": "webpack -p",
+    "start": "webpack --watch --mode=development"
   },
   "devDependencies": {
-    "@types/node": "^8.0.13",
-    "@types/react": "^15.0.38",
-    "@types/react-dom": "^15.5.1",
-    "babel-core": "^6.25.0",
-    "babel-loader": "^7.1.1",
-    "babel-preset-env": "^1.6.0",
-    "copy-webpack-plugin": "^4.0.1",
-    "lodash": "^4.17.4",
-    "mangudai": "^0.1.4",
-    "monaco-editor": "^0.9.0",
-    "react": "^15.6.1",
-    "react-dom": "^15.6.1",
-    "ts-loader": "^2.3.0",
-    "tslint": "^5.2.0",
-    "tslint-config-standard": "^6.0.1",
-    "typescript": "^2.1.5",
-    "webpack": "^3.3.0"
+    "@types/node": "10.5.2",
+    "@types/react": "16.4.6",
+    "@types/react-dom": "16.0.6",
+    "babel-core": "6.26.3",
+    "babel-loader": "7.1.5",
+    "babel-preset-env": "1.7.0",
+    "css-loader": "^1.0.0",
+    "lodash": "4.17.10",
+    "mangudai": "0.3.0",
+    "monaco-editor": "0.13.1",
+    "monaco-editor-webpack-plugin": "^1.4.0",
+    "react": "16.4.1",
+    "react-dom": "16.4.1",
+    "style-loader": "^0.21.0",
+    "ts-loader": "4.4.2",
+    "tslint": "5.10.0",
+    "tslint-config-standard": "7.1.0",
+    "typescript": "2.9.2",
+    "webpack": "4.15.1",
+    "webpack-cli": "^3.0.8"
   }
 }

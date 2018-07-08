@@ -1,8 +1,10 @@
+import * as monaco from 'monaco-editor'
+
 export const language = {
   tokenPostfix: '.source.aoe2-rms',
 
   identifier: /\b[^\s!@#\$%\^&\*\(\)\-\+=;:'"<>{}\[\]\?\/\\][^\s;'"<>{}\[\]\/\\]*\b/,
-  number: /\b\d+/,
+  number: /(\B\-|\b)\d+\b/,
 
   tokenizer: {
     root: [
@@ -45,13 +47,13 @@ export const language = {
 
     arguments: [
       [ /(?=[\{\/\#])/, '', '@pop' ],
-      [ /@number/, { cases: { '@eos': { token: 'constant.numeric', next: '@pop' }, '@default': 'constant.numeric' }}],
-      [ /@identifier/, { cases: { '@eos': { token: 'variable.other.const', next: '@pop' }, '@default': 'variable.other.const' }}],
-      [ /[\t ]+/, { cases: { '@eos': { token: 'white', next: '@pop' }, '@default': 'white' }}]
+      [ /@number/, { cases: { '@eos': { token: 'constant.numeric', next: '@pop' }, '@default': 'constant.numeric' } }],
+      [ /@identifier/, { cases: { '@eos': { token: 'variable.other.const', next: '@pop' }, '@default': 'variable.other.const' } }],
+      [ /[\t ]+/, { cases: { '@eos': { token: 'white', next: '@pop' }, '@default': 'white' } }]
     ],
 
     command: [
-      [ /@identifier/, { cases: { '@eos': 'entity.name.function', '@default': { token: 'entity.name.function', next: '@arguments' }}}],
+      [ /\b[a-z_]+\b/, { cases: { '@eos': 'entity.name.function', '@default': { token: 'entity.name.function', next: '@arguments' } } }],
       [ '{', 'punctuation.definition.mapping.begin', '@commandBlock' ]
     ],
 
@@ -60,7 +62,7 @@ export const language = {
       { include: '@random' },
       { include: '@directive' },
       [ /\/\*/, 'comment.block', '@comment' ],
-      [ /@identifier/, { cases: { '@eos': 'variable.parameter.attribute', '@default': { token: 'variable.parameter.attribute', next: '@arguments' }}}],
+      [ /\b[a-z_]+\b/, { cases: { '@eos': 'variable.parameter.attribute', '@default': { token: 'variable.parameter.attribute', next: '@arguments' } } }],
       [ '}', 'punctuation.definition.mapping.end', '@pop' ]
     ]
   }

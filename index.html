@@ -11,12 +11,6 @@
 </head>
 <body>
   <div class="content"></div>
-  <script src="dist/monaco-editor/min/vs/loader.js"></script>
-  <script>
-    require.config({ paths: { 'vs': 'dist/monaco-editor/min/vs' }})
-    require(['vs/editor/editor.main'], () => {
-      require(['./dist/bundle.min.js'], () => {})
-    })
-  </script>
+  <script src="dist/bundle.min.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import * as monaco from 'monaco-editor'
 import { throttle, once } from 'lodash'
 import { parse, lint } from 'mangudai'
 import { language } from './rms-monarch-language'
@@ -10,7 +11,7 @@ export interface EditorState { code: string }
 
 export class Editor extends React.PureComponent<EditorProps, EditorState> {
   private model: monaco.editor.IModel
-  private editor: monaco.editor.IStandaloneCodeEditor
+  private editor: monaco.editor.IStandaloneCodeEditor | undefined
 
   constructor (props: EditorProps) {
     super(props)
@@ -36,7 +37,7 @@ export class Editor extends React.PureComponent<EditorProps, EditorState> {
   }
 
   componentWillUnmount () {
-    this.editor.dispose()
+    this.editor && this.editor.dispose()
   }
 
   render () {
@@ -54,7 +55,7 @@ const lintThrottled = throttle((model: monaco.editor.IModel) => {
   const { ast, errors } = parse(model.getValue())
   const textSpanErrors = ast ? lint(ast) : errors
   monaco.editor.setModelMarkers(model, 'rms-owner', textSpanErrors.map(error => ({
-    severity: monaco.Severity.Error,
+    severity: monaco.MarkerSeverity.Error,
     message: error.message,
     startLineNumber: error.boundaries.start.line,
     startColumn: error.boundaries.start.col + 1,
