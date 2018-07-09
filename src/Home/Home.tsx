@@ -1,5 +1,9 @@
-import * as React from 'react'
+import React from 'react'
+import logo from './mangudai.png'
 
 export const Home = () => (
-  <h1>Mangudai Home</h1>
+  <div>
+    <img src={logo} />
+    <h1>Mangudai Home</h1>
+  </div>
 )

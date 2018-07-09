@@ -1,3 +1,5 @@
+import * as monaco from 'monaco-editor'
+
 export const theme: monaco.editor.IStandaloneThemeData = {
   base: 'vs-dark',
   inherit: true,

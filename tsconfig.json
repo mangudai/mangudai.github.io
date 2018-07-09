@@ -1,18 +1,17 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2018",
     "lib": ["esnext", "dom"],
-    "module": "commonjs",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
     "jsx": "react",
     "strict": true,
-    "declaration": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "newLine": "LF"
   },
   "include": [
-    "./src/**/*.ts",
-    "./src/**/*.tsx",
-    "./node_modules/monaco-editor/monaco.d.ts"
+    "./src/typescript-is-hard.d.ts"
   ]
 }

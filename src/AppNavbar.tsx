@@ -1,14 +1,7 @@
-import * as React from 'react'
+import React from 'react'
 import { NavLink as RouterNavLink } from 'react-router-dom'
-import {
-  Container,
-  Collapse,
-  Navbar,
-  NavbarToggler,
-  Nav,
-  NavItem,
-  NavLink
-} from 'reactstrap'
+import { Container, Collapse, Navbar, NavbarToggler, Nav, NavItem, NavLink } from 'reactstrap'
+import iconUrl from '../icon.png'
 
 export class AppNavbar extends React.Component {
   state = {
@@ -25,10 +18,15 @@ export class AppNavbar extends React.Component {
     return (
       <Navbar dark expand='md'>
         <Container>
-          <RouterNavLink className='navbar-brand' to='/'>Mangudai</RouterNavLink>
+          <RouterNavLink className='navbar-brand' exact to='/'>
+            <img src={iconUrl} width='30' height='30' alt='' />
+          </RouterNavLink>
           <NavbarToggler onClick={this.toggle} />
           <Collapse isOpen={this.state.isOpen} navbar>
             <Nav navbar>
+              <NavItem>
+                <RouterNavLink className='nav-link' exact to='/'>Home</RouterNavLink>
+              </NavItem>
               <NavItem>
                 <RouterNavLink className='nav-link' to='/playground'>Playground</RouterNavLink>
               </NavItem>
