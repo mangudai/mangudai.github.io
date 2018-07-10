@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { PureComponent } from 'react'
 import * as monaco from 'monaco-editor'
 import { throttle, once } from 'lodash'
 import { parse, lint } from 'mangudai'
@@ -9,9 +9,13 @@ export { example } from './rms-example'
 export interface EditorProps { code: string, height?: number | string }
 export interface EditorState { code: string }
 
-export class Editor extends React.PureComponent<EditorProps, EditorState> {
+export class MonacoEditor extends PureComponent<EditorProps, EditorState> {
   private model: monaco.editor.IModel
   private editor: monaco.editor.IStandaloneCodeEditor | undefined
+
+  private resizeHandler = () => {
+    if (this.editor) this.editor.layout()
+  }
 
   constructor (props: EditorProps) {
     super(props)
@@ -34,14 +38,17 @@ export class Editor extends React.PureComponent<EditorProps, EditorState> {
       wordWrap: 'on',
       theme: 'monokai'
     })
+
+    window.addEventListener('resize', this.resizeHandler)
   }
 
   componentWillUnmount () {
-    this.editor && this.editor.dispose()
+    if (this.editor) this.editor.dispose()
+    window.removeEventListener('resize', this.resizeHandler)
   }
 
   render () {
-    return <div ref='container' style={{ height: this.props.height || 500 }}></div>
+    return <div ref='container' className='align-self-stretch flex-grow-1'></div>
   }
 }
 

@@ -1,2 +1,17 @@
 @import "./theme";
 @import "~bootstrap/scss/bootstrap";
+
+html, body {
+  height: 100%;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .display-1 {
+    font-size: 4rem;
+  }
+}
